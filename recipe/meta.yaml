@@ -1,4 +1,4 @@
-{% set version = "0.11.3" %}
+{% set version = "0.11.4" %}
 {% set posix = 'm2-' if win else '' %}
 
 package:
@@ -9,7 +9,7 @@ source:
   url:
     - {{ cran_mirror }}/src/contrib/clarabel_{{ version }}.tar.gz
     - {{ cran_mirror }}/src/contrib/Archive/clarabel/clarabel_{{ version }}.tar.gz
-  sha256: 7e10551cbba54669865d5586e59906c70d0fb252afe2af3d6bd0418d194dedd3
+  sha256: ab7efc1cf82df07a0f09b0598e5ecf686f49ca0dfc755c4ab983e7500c13edb0
   patches:
     - patches/0001-append-RUSTFLAGS.patch
 
