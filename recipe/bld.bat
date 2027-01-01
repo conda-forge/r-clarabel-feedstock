@@ -8,7 +8,7 @@ set CC_x86_64_pc_windows_gnu=x86_64-w64-mingw32-gcc.exe
 "%R%" CMD INSTALL --build . %R_ARGS%
 IF %ERRORLEVEL% NEQ 0 exit /B 1
 
-REM Bundle third party licenses from statically linked crates
-pushd src/rust
+:: Bundle third party licenses from statically linked crates
+pushd src\rust
 cargo-bundle-licenses --format yaml --output "%SRC_DIR%\THIRDPARTY.yml"
 popd
