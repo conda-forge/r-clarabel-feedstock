@@ -15,7 +15,7 @@ source:
     - patches/0002-Disable-vendoring-on-Windows.patch
 
 build:
-  number: 2
+  number: 3
   rpaths:
     - lib/R/lib/
     - lib/
@@ -28,12 +28,9 @@ requirements:
   build:
     - cross-r-base {{ r_base }}        # [build_platform != target_platform]
     - r-cli                            # [build_platform != target_platform]
-    - {{ compiler('c') }}              # [not win]
-    - {{ stdlib('c') }}                # [not win]
-    - {{ compiler('m2w64_c') }}        # [win]
-    - {{ stdlib('m2w64_c') }}          # [win]
-    - {{ compiler('fortran') }}        # [not win]
-    - {{ compiler('m2w64_fortran') }}  # [win]
+    - {{ stdlib("c") }}
+    - {{ compiler("c") }}
+    - {{ compiler("fortran") }}
     - {{ compiler('rust') }}
     - rust-std-x86_64-pc-windows-gnu   # [win]
     - cargo-bundle-licenses
@@ -65,8 +62,8 @@ about:
   home: https://oxfordcontrol.github.io/clarabel-r/
   dev_url: https://github.com/oxfordcontrol/clarabel-r/
   license: Apache-2.0
-  summary: A versatile interior point solver that solves linear programs (LPs), quadratic programs (QPs), second-order cone programs (SOCPs), semidefinite programs (SDPs), and problems with exponential and power cone constraints (<https://clarabel.org/stable/>). For quadratic objectives, unlike interior point solvers 
-    based on the standard homogeneous self-dual embedding (HSDE) model, Clarabel handles quadratic objective without requiring any epigraphical reformulation of its objective function. It can therefore be significantly faster than other HSDE-based solvers for problems with quadratic objective functions. Infeasible 
+  summary: A versatile interior point solver that solves linear programs (LPs), quadratic programs (QPs), second-order cone programs (SOCPs), semidefinite programs (SDPs), and problems with exponential and power cone constraints (<https://clarabel.org/stable/>). For quadratic objectives, unlike interior point solvers
+    based on the standard homogeneous self-dual embedding (HSDE) model, Clarabel handles quadratic objective without requiring any epigraphical reformulation of its objective function. It can therefore be significantly faster than other HSDE-based solvers for problems with quadratic objective functions. Infeasible
     problems are detected using using a homogeneous embedding technique.
   license_family: APACHE
   license_file:
